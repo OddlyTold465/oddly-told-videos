@@ -1,4 +1,7 @@
 node_modules/
+tts/
+stills_*/
+video-maker/*/*.png
 full/
 *.wav
 *.mp4
