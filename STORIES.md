@@ -5,7 +5,7 @@
 |---|---|---|---|
 | 1 | The Pig War, 1859 | 4Qp2QmRIoWk | public |
 | 2 | The 1904 Olympic marathon | Fue4dtqnmMw | public |
-| 3 | The man who sold the Eiffel Tower twice, 1925 | (uploading) | private, waiting for OK |
+| 3 | The man who sold the Eiffel Tower twice, 1925 | not uploaded yet (YouTube tool allows 1 upload a day on the trial) | waiting for OK |
 
 ## Ideas (check every fact first; drop any that don't hold up)
 - The Great Emu War, Australia 1932
