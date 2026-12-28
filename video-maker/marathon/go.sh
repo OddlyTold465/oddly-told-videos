@@ -1,0 +1,1 @@
+npx esbuild main.js --bundle --minify --outfile=bundle.js --log-level=error && rm -rf $1 && timeout 110 node render.js $1 $2 ${3:-.5} && ffmpeg -v error -y -i $1/%05d.jpg -vf "scale=400:-2,tile=8x3" $1.png
