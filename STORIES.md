@@ -4,13 +4,13 @@
 | # | Story | Video | Status |
 |---|---|---|---|
 | 1 | The Pig War, 1859 | 4Qp2QmRIoWk | public |
-| 2 | The 1904 Olympic marathon | Fue4dtqnmMw | private, waiting for OK |
+| 2 | The 1904 Olympic marathon | Fue4dtqnmMw | public |
+| 3 | The man who sold the Eiffel Tower twice, 1925 | (uploading) | private, waiting for OK |
 
 ## Ideas (check every fact first; drop any that don't hold up)
 - The Great Emu War, Australia 1932
 - The London Beer Flood, 1814
 - The Great Molasses Flood, Boston 1919
-- The man who sold the Eiffel Tower, 1925
 - The Dancing Plague of Strasbourg, 1518
 - The War of the Bucket, 1325
 - Operation Mincemeat, 1943
