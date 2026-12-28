@@ -5,39 +5,53 @@ from kokoro_onnx import Kokoro
 import sherpa_onnx
 k=Kokoro("../tts/k.onnx","../tts/voices.bin")
 N,F,G,B="am_michael","am_puck","bm_george","bm_lewis"
-# shot, text, gap after, voice, speed
-L=[("hook","See this man? He just sold the Eiffel Tower. One problem. He doesn't own it.",.7,N,1.08),
-("paris","Okay, picture this. It's nineteen twenty five. The tower costs a fortune to look after. And it was only supposed to stand for twenty years!",.5,N,1.18),
-("idea","So a con man named Victor gets an idea. A terrible, beautiful idea.",.5,N,1.08),
-("invite","He pretends to work for the government, and invites six scrap metal dealers to a fancy hotel.",.4,N,1.2),
-("pitch","Gentlemen, this is top secret. We are tearing it down.",.45,G,1.06),
-("scrap","And the best offer gets the whole thing. For scrap!",.55,N,1.12),
-("mark","Now, one dealer really wants it. His name is Andre. But Andre is nervous.",.45,N,1.14),
-("bribe","So what does Victor do? He leans in, and quietly asks for a bribe.",.6,N,1.06),
-("relax","You'd think that scares him off, right? Nope! Now he's sure this guy definitely works for the government.",.75,N,1.16),
-("pay","He pays. Victor grabs the cash, and runs to Austria!",.5,N,1.16),
-("papers","And every day, he checks the newspaper, waiting to be caught. And guess what he finds?",.6,N,1.14),
-("nothing","Nothing.",.65,N,.92),
-("shame","Why? Because Andre is so embarrassed, he never tells the police.",.55,N,1.12),
-("wait","Wait. So nobody knows it's a scam?",.55,N,1.04),
-("again","So guess what Victor does. He goes back to Paris, and sells it again!",.75,N,1.12),
-("cops","But this time, the buyer calls the cops, and Victor has to run!",.55,N,1.2),
-("capone","Now, this next part is wild. The story goes, he takes fifty thousand dollars from Al Capone, the scariest gangster in America.",.45,N,1.16),
-("back","And then, he just gives it all back. Capone is so impressed, he tips him five thousand!",.7,N,1.14),
-("caught","Finally, he gets caught printing fake money, and lands in Alcatraz.",.6,N,1.12),
-("tower","So, what about the Eiffel Tower?",.55,N,1.06),
-("end","Still not for sale. Class dismissed!",1.0,N,1.02)]
+# delivery: name -> (share of lively voice, speed, pitch shift in semitones, pitch movement x, loudness dB)
+import parselmouth
+from parselmouth.praat import call
+E=dict(tell=(.5,1.2,0,1.2,0),up=(.85,1.27,1.6,1.4,1.5),shock=(.95,1.14,2.6,1.5,2),ask=(.7,1.16,1.2,1.4,0),hush=(.15,1.02,-1.2,1.15,-4),
+ dread=(.1,1.0,-2.2,1.15,0),punch=(.4,1.0,-.6,1.4,1),sad=(.2,1.02,-1.0,1.25,-2),sly=(.35,1.08,-.8,1.4,-1),boss=("bm_george",1.08,-.5,1.25,0))
+mic,fen=k.get_voice_style(N),k.get_voice_style("am_fenrir")
+# shot, [(delivery, phrase, pause after)], gap after the scene
+L=[("hook",[("ask","See this man?",.16),("up","He just sold the Eiffel Tower!",.3),("dread","One problem.",.22),("punch","He doesn't own it.",0)],.7),
+("paris",[("tell","Okay, picture this. It's nineteen twenty five.",.16),("shock","The tower costs a fortune to look after!",.18),("sly","And it was only supposed to stand for twenty years.",0)],.45),
+("idea",[("tell","So a con man named Victor gets an idea.",.3),("dread","A terrible,",.24),("up","beautiful idea!",0)],.5),
+("invite",[("sly","He pretends to work for the government,",.12),("up","and invites six scrap metal dealers to a fancy hotel!",0)],.4),
+("pitch",[("boss","Gentlemen, this is top secret.",.24),("boss","We are tearing it down.",0)],.4),
+("scrap",[("up","And the best offer gets the whole thing!",.26),("punch","For scrap.",0)],.55),
+("mark",[("up","Now, one dealer really wants it!",.14),("tell","His name is Andre.",.2),("hush","But Andre is nervous.",0)],.45),
+("bribe",[("ask","So what does Victor do?",.24),("hush","He leans in, and quietly asks",.16),("hush","for a bribe.",0)],.6),
+("relax",[("ask","You'd think that scares him off, right?",.26),("shock","Nope!",.2),("up","Now he's sure this guy definitely works for the government!",0)],.7),
+("pay",[("tell","He pays.",.18),("up","Victor grabs the cash, and runs to Austria!",0)],.45),
+("papers",[("tell","And every day, he checks the newspaper,",.12),("hush","waiting to be caught.",.24),("ask","And guess what he finds?",0)],.65),
+("nothing",[("punch","Nothing.",0)],.65),
+("shame",[("ask","Why?",.2),("sad","Because Andre is so embarrassed,",.12),("sad","he never tells the police.",0)],.5),
+("wait",[("shock","Wait.",.24),("ask","So nobody knows it's a scam?",0)],.5),
+("again",[("sly","So guess what Victor does.",.26),("tell","He goes back to Paris,",.14),("shock","and sells it again!",0)],.7),
+("cops",[("dread","But this time,",.14),("up","the buyer calls the cops, and Victor has to run!",0)],.5),
+("capone",[("up","Now, this next part is wild!",.2),("sly","The story goes, he takes fifty thousand dollars from",.1),("dread","Al Capone,",.2),("dread","the scariest gangster in America.",0)],.45),
+("back",[("sly","And then,",.22),("shock","he just gives it all back!",.24),("up","Capone is so impressed, he tips him five thousand!",0)],.65),
+("caught",[("tell","Finally, he gets caught printing fake money,",.16),("dread","and lands in Alcatraz.",0)],.6),
+("tower",[("ask","So, what about the Eiffel Tower?",0)],.55),
+("end",[("punch","Still not for sale.",.34),("up","Class dismissed!",0)],1.0)]
+L=[(n," ".join(p[1] for p in ps),g,ps) for n,ps,g in L]
 def trim(a):
     i=np.where(abs(a)>.012)[0];return a[max(0,i[0]-240):i[-1]+700]
-def syn(l):
-    a,_=k.create(l[1],voice=l[3],speed=l[4]*1.05,lang="en-gb" if l[3][0]=="b" else "en-us")
-    a=trim(a);
-    # keep storyteller pauses, up to .27s
+def act(a,st,rng):
+    # reshape the melody of a phrase: shift it and widen its rises and falls
+    m=call(parselmouth.Sound(a.astype(float),24000),"To Manipulation",.01,65,420);p=call(m,"Extract pitch tier");n=call(p,"Get number of points")
+    if n<3: return a
+    md=np.median([call(p,"Get value at index",i+1) for i in range(n)])
+    call(p,"Formula",f"min(400,max(68,{md}*2^({st}/12)*(self/{md})^{rng}))");call([m,p],"Replace pitch tier")
+    return call(m,"Get resynthesis (overlap-add)").values[0].astype("float32")
+def say(p):
+    mixv,sp,st,rng,db=E[p[0]];v=mixv if isinstance(mixv,str) else fen*mixv+mic*(1-mixv)
+    a,_=k.create(p[1],voice=v,speed=sp,lang="en-gb" if mixv=="bm_george" else "en-us");a=act(trim(a),st,rng)
     w=240;e=np.array([abs(a[i:i+w]).max() for i in range(0,len(a),w)]);keep=[];run=0
     for i,x in enumerate(e):
         run=run+1 if x<.012 else 0
-        if run<=27: keep.append(a[i*w:(i+1)*w])
-    a=np.concatenate(keep);return a/np.sqrt(np.mean(a[abs(a)>.02]**2))*.12
+        if run<=16: keep.append(a[i*w:(i+1)*w])
+    a=np.concatenate(keep);a=a/np.sqrt(np.mean(a[abs(a)>.02]**2))*.12*10**(db/20);f=np.minimum(1,np.arange(len(a))/120);return a*f*f[::-1]
+def syn(l): return np.concatenate([x for p in l[3] for x in (say(p),np.zeros(int(p[2]*24000)))]).astype("float32")
 rec=sherpa_onnx.OfflineRecognizer.from_nemo_ctc(model="../tts/asr/model.int8.onnx",tokens="../tts/asr/tokens.txt",num_threads=2)
 def asr(a):
     s=rec.create_stream();s.accept_waveform(16000,np.interp(np.arange(0,len(a),1.5),np.arange(len(a)),a).astype("float32"));rec.decode_stream(s);r=s.result
