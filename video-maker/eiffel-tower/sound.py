@@ -85,7 +85,7 @@ while t<stop:
         if n_: add(mus,t,acc(n_+lo,b*(1.9 if mel[(i//3)%16][(i+1)%3]==0 and i%3<2 else .92)),.22)
     i+=1;t+=b
 for q,m in enumerate([69,72,76,81]): add(mus,W("end","sale")+.35+q*.1,acc(m,.7),.3)
-e=[(.02,whoosh(),.6),(W("hook","sold")+.02,thud(),1.2),(W("hook","sold")+.05,cash(),.7),(W("hook","one"),popx(),.6),(W("hook","one")+.1,slide(700,300,.4),.5),
+e=[(.02,whoosh(),.6),(W("hook","sold")+.2,thud(),1.0),(W("hook","tower")+.4,cash(),.7),(W("hook","one"),popx(),.6),(W("hook","one")+.1,slide(700,300,.4),.5),
 (W("paris","costs")-.1,whoosh(),.6),(W("paris","fortune")+.3,cash(),.8),(W("paris","supposed")-.2,whoosh(),.8),(W("paris","twenty")+.5,slide(600,250,.5),.5),
 (W("idea","idea"),bell(88),.7),(W("idea","idea"),popx(),.6),(W("idea","terrible")-.1,boom(),.6),(W("idea","beautiful"),bell(84),.5),(W("idea","beautiful")+.12,bell(91),.4),
 (W("invite","invites")-.15,whoosh(),.8),(W("invite","fancy"),bell(84),.4),(W("invite","fancy")+.12,bell(88),.4),
@@ -94,7 +94,7 @@ e=[(.02,whoosh(),.6),(W("hook","sold")+.02,thud(),1.2),(W("hook","sold")+.05,cas
 (W("mark","really"),slide(300,700,.3),.5),(W("mark","but")-.1,whoosh(),.6),(W("mark","nervous"),slide(900,600,.5),.4),
 (W("bribe","leans"),creak(),.7),(W("bribe","bribe")-.1,popx(),1),(W("bribe","bribe")+.35,bell(57),.5),
 (W("relax","nope"),popx(),.8),(W("relax","nope")+.05,bell(84),.5),(W("relax","definitely")-.18,whoosh(),.6),(W("relax","government")+.05,thud(),1.3),(W("relax","government")+.4,bell(88),.4),
-(S["pay"]+.12,whoosh(),.6),(W("pay","grabs"),thud(),.8),(W("pay","grabs")+.2,cash(),.8),(W("pay","runs")-.1,toot(),.8),(W("pay","runs"),train(1.9),1),
+(S["pay"]+.12,whoosh(),.6),(W("pay","grabs")+.3,thud(),.6),(W("pay","cash")+.35,cash(),.7),(W("pay","runs")-.1,toot(),.8),(W("pay","runs"),train(1.9),1),
 (W("papers","checks"),noise(.2,5000),.6),(W("papers","waiting"),slide(500,800,.5),.3),(W("papers","guess")-.05,popx(),.4),(S["nothing"]-.3,whoosh(),.4),(S["nothing"]+.75,bell(48,1.0),.6),
 (W("shame","embarrassed")-.1,slide(300,1200,.5),.5),(W("shame","never")-.2,whoosh(),.5),(W("shame","police")+.3,popx(),.6),
 (S["wait"]+.02,slide(700,300,.3),.6),(W("wait","scam")+.1,bell(88),.8),(W("wait","scam")+.1,popx(),.6),
@@ -112,5 +112,5 @@ e+=steps(W("cops","victor"),1.4,.4,.13)
 for a,x,g in e: add(fx,a,x,g)
 env=np.convolve(abs(v),np.ones(4800)/4800,'same');duck=1-.45*np.minimum(1,env/.08)
 rms=lambda x:np.sqrt(np.mean(x[abs(x)>.004]**2))
-M=mus*duck;M*=rms(v)*10**(-17/20)/rms(M);x=v+M+fx*.33*(1-.72*np.minimum(1,env/.05));x=np.tanh(x*1.05)*.92
+M=mus*duck;M*=rms(v)*10**(-20/20)/rms(M);x=v+M+fx*.33*(1-.86*np.minimum(1,env/.035));x=np.tanh(x*1.05)*.92
 x[-int(.12*sr):]*=np.linspace(1,0,int(.12*sr));sf.write("mix.wav",x,sr);print("sfx",len(e),"per10s",len(e)/T["dur"]*10,"dur",len(x)/sr)
