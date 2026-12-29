@@ -6,7 +6,7 @@
 | 1 | The Pig War, 1859 | 4Qp2QmRIoWk | public |
 | 2 | The 1904 Olympic marathon | Fue4dtqnmMw | public, also on TikTok (posted Dec 28, 2026) |
 | 3 | The man who sold the Eiffel Tower twice, 1925 | not uploaded yet (YouTube tool allows 1 upload a day on the trial) | new separate-voices version waiting for OK |
-| 4 | The Great Emu War, 1932 | not uploaded yet (RcXKCkhINqg is the OLD one-voice version: never make it public) | separate-voices version on TikTok (Dec 29, 2026); approved for YouTube public, upload planned Dec 30 at 3:10 AM ET |
+| 4 | The Great Emu War, 1932 | not uploaded yet (RcXKCkhINqg is the OLD one-voice version: never make it public) | separate-voices version on TikTok (Dec 29, 2026); owner is uploading it to YouTube by hand: do not upload it |
 
 ## Ideas (check every fact first; drop any that don't hold up)
 - The London Beer Flood, 1814
