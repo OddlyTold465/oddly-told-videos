@@ -83,7 +83,7 @@ def engine(d):
 b=60/118
 ch=[(46,[62,65,70]),(46,[62,65,70]),(41,[60,63,69]),(46,[62,65,70]),(43,[62,67,70]),(48,[60,64,70]),(41,[60,65,69]),(46,[62,65,70])]
 mel=[[82,0,77,79],[82,82,86,0],[84,81,77,79],[82,0,0,77],[79,82,86,84],[82,79,76,0],[77,79,81,84],[82,0,82,0]]
-mute=[(W("hook","or")-.2,W("hook","or")),(W("sit","sit")-.2,S["farm"]),(W("emus","and")-.1,S["beg"]),(W("try","waits")-.1,W("try","fire")),(W("jam","jams"),W("jam","leave")),(W("count","guess"),S["quote"]),(S["wait"]-.05,S["again"]+.2),(W("again","and",2)-.1 if len([x for x in T["words"] if x[3]=="again" and x[0].lower().startswith("and")])>2 else W("again","and")-.1,S["medal"]),(W("end","zero")-.1,W("end","class"))]
+mute=[(W("hook","or")-.2,W("hook","or")),(W("sit","sit")-.2,S["farm"]),(W("emus","and")-.1,S["beg"]),(W("try","wait")-.1,W("try","fire")),(W("jam","jammed"),W("jam","leave")),(W("count","guess"),S["quote"]),(S["wait"]-.05,S["again"]+.2),(W("again","and",2)-.1 if len([x for x in T["words"] if x[3]=="again" and x[0].lower().startswith("and")])>2 else W("again","and")-.1,S["medal"]),(W("end","zero")-.1,W("end","class"))]
 t=0.;i=0;stop=T["dur"]-1.0
 while t<stop:
     if not any(p<=t<c for p,c in mute):
@@ -97,19 +97,19 @@ while t<stop:
     i+=1;t+=b/2*1.25
 for q,m in enumerate([70,74,77,82]): add(mus,W("end","dismissed")+.25+q*.09,brass(m,.7),.4)
 e=[(.02,whoosh(),.5),(W("hook","army")-.1,whoosh(),.7),(W("hook","machine")+.6,click(),1),(W("hook","or")-.05,whoosh(),.8),(W("hook","birds")+.35,squawk(),1.1),(W("hook","giant"),emuboom(),.6),
-(W("sit","sit")-.1,squawk(),1),(W("sit","sit")+.25,popx(),.8),(W("sit","down")+.35,slide(700,250,.45),.6),
+(W("sit","sit")-.1,squawk(),1),(W("sit","sit")+.25,popx(),.8),(W("sit","hat")+.4,slide(700,250,.45),.6),
 (S["farm"]+.1,bell(77),.3),(W("farm","farmers")-.15,whoosh(),.6),(W("farm","wheat")+.4,bell(84),.5),
-(W("emus","twenty")-.2,boom(),.8),(W("emus","emus")-.1,whoosh(),.7),(W("emus","show"),squawk(),.8),(W("emus","up")+.25,squawk(),.9),(W("emus","hungry")+.35,emuboom(),1),
+(W("emus","twenty")-.2,boom(),.8),(W("emus","emus")-.1,whoosh(),.7),(W("emus","show"),squawk(),.8),(W("emus","wheat")+.35,squawk(),.7),(W("emus","hungry")+.35,emuboom(),1),
 (W("beg","beg"),slide(520,300,.6),.45),(W("beg","guess")-.1,whoosh(),.7),
-(S["guns"]+.02,whistle(),.6),(W("guns","two")+.1,thud(),.8),(W("guns","machine")+.1,thud(),.8),(W("guns","ten")+.05,boom(),.8),(W("guns","bullets")+.4,cash(),.6),
-(W("try","spots")-.1,whoosh(),.6),(W("try","emus")+.3,emuboom(),.9),(W("try","waits")+.35,tick(),1.2),(W("try","waits")+.6,tick(),1.2),(W("try","waits",1)+.35,tick(),1.4),(W("try","waits",1)+.6,tick(),1.4),(W("try","fire")+.5,gunfire(S["jam"]-W("try","fire")-.4),1.1),(W("try","fire")+.65,squawk(),.7),
-(W("jam","jams")+.3,click(),1.3),(W("jam","jams")+.45,click(),1.2),(W("jam","leave")+.3,emuboom(),.9),
+(W("guns","march")+.35,whistle(),.4),(W("guns","two")+.1,thud(),.8),(W("guns","machine")+.1,thud(),.8),(W("guns","ten")+.05,boom(),.8),(W("guns","bullets")+.4,cash(),.6),
+(W("try","spots")-.1,whoosh(),.6),(W("try","emus")+.3,emuboom(),.9),(W("try","wait")+.35,tick(),1.2),(W("try","wait")+.6,tick(),1.2),(W("try","wait",1)+.35,tick(),1.4),(W("try","wait",1)+.6,tick(),1.4),(W("try","fire")+.5,gunfire(S["jam"]-W("try","fire")-.4),1.1),(W("try","fire")+.65,squawk(),.7),
+(W("jam","jammed")+.3,click(),1.3),(W("jam","jammed")+.45,click(),1.2),(W("jam","leave")+.35,emuboom(),.9),
 (S["truck"]+.02,engine(W("truck","emus")-S["truck"]),.45),(W("truck","faster")-.15,whoosh(),.9),(W("truck","truck",1)+.35,squawk(),1.1),(W("truck","truck",1)+.4,honk(),.7),
-(W("count","2")-.05,popx(),.7),(W("count","bullets")+.35,cash(),.6),(W("count","guess")-.1,whoosh(),.6),(W("count","maybe")-.02,popx(),.8),(W("count","fifty")+.4,slide(500,160,.7),.7),(W("count","fifty")+.55,squawk(),.7),
+(W("count","2")-.05,popx(),.7),(W("count","bullets")+.35,cash(),.6),(W("count","guess")-.1,whoosh(),.6),(W("count","fifty")+.32,popx(),.8),(W("count","fifty")+.5,slide(500,160,.7),.7),(W("count","fifty")+.8,squawk(),.7),
 (W("quote","can"),slide(1500,500,.2),.35),(W("quote","machine")+.1,slide(1700,600,.2),.35),(W("quote","with")-.1,engine(2.2),.5),(W("quote","tanks")+.35,boom(),1.4),
-(S["leave"]+.05,engine(1.6),.4),(W("leave","home")+.3,squawk(),.6),(S["wait"]+.02,slide(700,300,.3),.6),(W("wait","won")+.3,popx(),.6),(W("wait","won")+.4,bell(86),.7),
-(W("again","round"),bell(74),.6),(W("again","two")+.2,bell(74),.6),(W("again","this")-.1,gunfire(.8),.6),(W("again","takes"),gunfire(.8),.5),(W("again","ten")-.03,popx(),.7),(W("again","bird")+.3,squawk(),.8),(W("again","still")-.05,whoosh(),.7),(W("again","there")+.3,emuboom(),1.1),
-(W("medal","and")-.12,whoosh(),.6),(W("medal","give")-.05,popx(),.7),(W("medal","emus")+.3,cheer(1.0),1.1),(W("medal","emus")+.35,squawk(),.8),
+(S["leave"]+.05,engine(1.6),.4),(S["wait"]-.35,squawk(),.6),(S["wait"]+.02,slide(700,300,.3),.6),(W("wait","won")+.45,popx(),.6),(W("wait","obviously")+.6,bell(86),.7),
+(W("again","round"),bell(74),.6),(W("again","two")+.2,bell(74),.6),(W("again","this")-.1,gunfire(.8),.6),(W("again","takes"),gunfire(.8),.5),(W("again","ten")-.03,popx(),.7),(W("again","bird")+.3,squawk(),.8),(W("again","still")-.05,whoosh(),.7),(W("again","here")+.3,emuboom(),1.1),
+(W("medal","and")-.12,whoosh(),.6),(W("medal","and")-.02,popx(),.4),(W("medal","emus")+.3,cheer(1.0),1.1),(W("medal","emus")+.35,squawk(),.8),
 (W("end","one")+.1,thud(),1),(W("end","one")+.2,bell(88),.6),(W("end","zero")+.1,thud(),1),(W("end","zero")+.35,slide(400,150,.5),.5),(W("end","class"),bell(93,1.2),.7),(W("end","class")+.18,bell(93,1.2),.7),(W("end","dismissed")+.4,cheer(.9),.9)]
 for a,d in((S["guns"],1.1),(S["again"],1.2)): e+=steps(a,d)
 e+=steps(W("emus","twenty"),1.8,.4,.11)+steps(W("truck","faster"),1.3,.35,.1)
