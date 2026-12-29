@@ -12,7 +12,7 @@
 10. **Host and upload:** `bash video-maker/host.sh <video>` prints the link. Upload with the YouTube connector as **private**, category 27, not made for kids. Title under 100 characters ending in `#shorts #history`. Caption under 100 words, with a question and the line "Animation and narration made with AI tools."
 11. **Record it:** update `STORIES.md`, commit the source to `main`, push. Then send the owner the link, title, caption, a comment to pin, the sources, and anything unconfirmed.
 
-12. **When the owner says to post it:** make the YouTube video public AND post the same file to the Oddly Told TikTok account (TikTok connector, `create_video_post`, `is_ai_generated` true, same `uploads` link: check it still serves this video first, and re-run `host.sh` if not). TikTok posts go live at once and have no private mode, so never post there before the owner's OK. TikTok caption: the YouTube caption without `#shorts`. Record both links in `STORIES.md`.
+12. **When the owner says to post it:** make the YouTube video public AND post the same file to the Oddly Told TikTok account (TikTok connector, `create_video_post`, `is_ai_generated` true, same `host.sh` link: check it still serves this video first, and re-run `host.sh` if not). TikTok posts go live at once and have no private mode, so never post there before the owner's OK. TikTok caption: the YouTube caption without `#shorts`. Record both links in `STORIES.md`.
 
 **Never** make a video public, change or delete an existing one, or reply to comments unless the owner has said so for that video or has turned on automatic publishing in chat.
 Never put the owner's name or email in the repo, a video or a caption.

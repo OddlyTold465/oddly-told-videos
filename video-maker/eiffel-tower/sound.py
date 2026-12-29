@@ -95,16 +95,16 @@ e=[(.02,whoosh(),.6),(W("hook","sold")+.2,thud(),1.0),(W("hook","tower")+.4,cash
 (W("bribe","leans"),creak(),.7),(W("bribe","bribe")-.1,popx(),1),(W("bribe","bribe")+.35,bell(57),.5),
 (W("relax","nope"),popx(),.8),(W("relax","nope")+.05,bell(84),.5),(W("relax","definitely")-.18,whoosh(),.6),(W("relax","government")+.05,thud(),1.3),(W("relax","government")+.4,bell(88),.4),
 (S["pay"]+.12,whoosh(),.6),(W("pay","grabs")+.3,thud(),.6),(W("pay","cash")+.35,cash(),.7),(W("pay","runs")-.1,toot(),.8),(W("pay","runs"),train(1.9),1),
-(W("papers","checks"),noise(.2,5000),.6),(W("papers","waiting"),slide(500,800,.5),.3),(W("papers","guess")-.05,popx(),.4),(S["nothing"]-.3,whoosh(),.4),(S["nothing"]+.75,bell(48,1.0),.6),
+(W("papers","checks"),noise(.2,5000),.6),(W("papers","waiting"),slide(500,800,.5),.3),(W("papers","guess")-.05,popx(),.4),(S["nothing"]-.3,whoosh(),.4),(W("nothing","nothing")+.7,bell(48,1.0),.6),
 (W("shame","embarrassed")-.1,slide(300,1200,.5),.5),(W("shame","never")-.2,whoosh(),.5),(W("shame","police")+.3,popx(),.6),
 (S["wait"]+.02,slide(700,300,.3),.6),(W("wait","scam")+.1,bell(88),.8),(W("wait","scam")+.1,popx(),.6),
-(S["again"],toot(),.6),(S["again"]+.1,train(max(.6,W("again","sells")-S["again"]-.4)),.9),(W("again","sells")+.02,thud(),1),(W("again","again")+.15,boom(),1),(W("again","again")+.3,cash(),.9),(W("again","again")+.3,cheer(.9),.8),
-(W("cops","calls"),whistle(),.6),(W("cops","victor")-.15,whoosh(),.9),(W("cops","victor")+.5,whistle(),.6),
+(S["again"],toot(),.6),(S["again"]+.1,train(max(.6,W("again","sells")-S["again"]-.4)),.9),(W("again","sells")+.02,thud(),1),(W("again","again")+.15,boom(),1),(W("again","sold")+.4,cash(),.9),(W("again","sold")+.4,cheer(.8),.8),
+(W("cops","calls"),whistle(),.6),(W("cops","victor")-.15,whoosh(),.9),(W("cops","run")+.4,whistle(),.6),
 (S["capone"]+.02,boom(),.5),(W("capone","fifty")-.25,thud(),1.1),(W("capone","dollars")+.2,cash(),.7),(W("capone","al")-.1,boom(),.8),(W("capone","scariest"),bell(45,1.2),.6),
 (W("back","gives"),whoosh(),.8),(W("back","gives")+.45,thud(),.8),(W("back","impressed"),slide(300,900,.5),.4),(W("back","five")-.1,whoosh(),.7),(W("back","thousand")+.45,cash(),.9),
-(W("caught","printing")-.1,whoosh(),.5),(W("caught","lands")-.75,whistle(),.6),(W("caught","lands")-.05,splash(1.6),.8),(W("caught","alcatraz")+.62,boom(),1),(W("caught","alcatraz")+.68,bell(50),.7),
+(W("caught","printing")-.1,whoosh(),.5),(W("caught","hands")+.4,whistle(),.5),(W("caught","lands")-.05,splash(1.6),.8),(W("caught","alcatraz")+.62,boom(),1),(W("caught","alcatraz")+.68,bell(50),.7),
 (S["tower"],whoosh(),.6),(W("end","not")+.08,thud(),1.4),(W("end","sale")+.35,cheer(1.0),.9),(W("end","class"),bell(93,1.2),.8),(W("end","class")+.18,bell(93,1.2),.8),(W("end","class")+.36,bell(93,1.2),.7)]
-for q in np.arange(0,W("caught","lands")-S["caught"]-.8,.45): e.append((S["caught"]+q+.1,thud(),.5));e.append((S["caught"]+q+.3,creak(),.25))
+for q in np.arange(0,W("caught","hands")-S["caught"]-.4,.45): e.append((S["caught"]+q+.1,thud(),.5));e.append((S["caught"]+q+.3,creak(),.25))
 for q in np.arange(W("papers","checks")-S["papers"],W("papers","guess")-S["papers"],.52): e.append((S["papers"]+q,noise(.12,5000)*np.exp(-tt(.12)*20),.5))
 for q in np.arange(0,.9,.12): e.append((W("scrap","best")+q,popx(),.25))
 for a,d in((S["idea"],1.1),(W("invite","six"),1.4),(W("shame","never"),1.3)): e+=steps(a,d)
