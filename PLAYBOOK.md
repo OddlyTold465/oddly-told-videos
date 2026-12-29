@@ -16,3 +16,6 @@
 
 **Never** make a video public, change or delete an existing one, or reply to comments unless the owner has said so for that video or has turned on automatic publishing in chat.
 Never put the owner's name or email in the repo, a video or a caption.
+
+## Scary stories
+Best templates to copy: `video-maker/lighthouse/` (storm, sea, ship, dark room) and `video-maker/devils-footprints/` (night, snow, moon). They have night light, rain, snow, dark edges, a lantern and horror sound (`score`, `sting`, `heart`, `thunder`, `riser`). Keep it spooky with no gore. Go quiet before each reveal. Never state legend as fact.
