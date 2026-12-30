@@ -10,6 +10,7 @@
 | 5 | The Flannan Isles lighthouse keepers, 1900 (scary) | PFFZsTlcnm0 | private on YouTube, waiting for OK |
 | 6 | The Devil's Footprints, Devon 1855 (scary) | devils-footprints/ | waiting for OK, not posted |
 | 7 | The Dancing Plague of Strasbourg, 1518 | dancing-plague/ | waiting for OK, not posted |
+| 8 | The chess machine that fooled Napoleon, 1770 | chess-machine/ | rendering, then waiting for OK, not posted |
 
 ## Ideas (check every fact first; drop any that don't hold up)
 - The London Beer Flood, 1814
@@ -18,6 +19,5 @@
 - Operation Mincemeat, 1943
 - The Cadaver Synod, 897
 - Wojtek, the bear who joined the Polish army
-- The Mechanical Turk chess machine
 - Dutch tulip mania, 1637
 - The Kentucky meat shower, 1876
