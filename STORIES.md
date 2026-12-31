@@ -11,13 +11,13 @@
 | 6 | The Devil's Footprints, Devon 1855 (scary) | devils-footprints/ | waiting for OK, not posted |
 | 7 | The Dancing Plague of Strasbourg, 1518 | dancing-plague/ | waiting for OK, not posted |
 | 8 | The chess machine that fooled Napoleon, 1770 | chess-machine/ | waiting for OK, not posted |
+| 9 | The dead pope put on trial (Cadaver Synod), 897 (scary) | dead-pope/ | waiting for OK, not posted |
 
 ## Ideas (check every fact first; drop any that don't hold up)
 - The London Beer Flood, 1814
 - The Great Molasses Flood, Boston 1919
 - The War of the Bucket, 1325
 - Operation Mincemeat, 1943
-- The Cadaver Synod, 897
 - Wojtek, the bear who joined the Polish army
 - Dutch tulip mania, 1637
 - The Kentucky meat shower, 1876
