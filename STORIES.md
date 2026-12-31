@@ -11,7 +11,7 @@
 | 6 | The Devil's Footprints, Devon 1855 (scary) | devils-footprints/ | waiting for OK, not posted |
 | 7 | The Dancing Plague of Strasbourg, 1518 | dancing-plague/ | waiting for OK, not posted |
 | 8 | The chess machine that fooled Napoleon, 1770 | chess-machine/ | waiting for OK, not posted |
-| 9 | The dead pope put on trial (Cadaver Synod), 897 (scary) | dead-pope/ | waiting for OK, not posted |
+| 9 | The dead pope put on trial (Cadaver Synod), 897 (scary) | 9j67mltJseI | private on YouTube, waiting for OK |
 
 ## Ideas (check every fact first; drop any that don't hold up)
 - The London Beer Flood, 1814
