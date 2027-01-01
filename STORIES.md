@@ -13,7 +13,7 @@
 | 8 | The chess machine that fooled Napoleon, 1770 | chess-machine/ | waiting for OK, not posted |
 | 9 | The dead pope put on trial (Cadaver Synod), 897 (scary) | 9j67mltJseI | private on YouTube, waiting for OK |
 | 10 | The Kentucky meat shower, 1876 | meat-shower/ | waiting for OK, not posted |
-| 11 | The Mary Celeste ghost ship, 1872 (scary) | ghost-ship/ | waiting for OK, not posted |
+| 11 | The Mary Celeste ghost ship, 1872 (scary) | XlkLPu6Jl2o | private on YouTube, waiting for OK |
 
 ## Ideas (check every fact first; drop any that don't hold up)
 - The London Beer Flood, 1814
