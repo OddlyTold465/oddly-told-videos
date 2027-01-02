@@ -15,7 +15,7 @@
 | 10 | The Kentucky meat shower, 1876 | meat-shower/ | waiting for OK, not posted |
 | 11 | The Mary Celeste ghost ship, 1872 (scary) | XlkLPu6Jl2o | private on YouTube, waiting for OK |
 | 12 | Mike the Headless Chicken, 1945 | headless-chicken/ | waiting for OK, not posted |
-| 13 | The man-eating lions of Tsavo, 1898 (scary) | man-eaters/ | waiting for OK, not posted |
+| 13 | The man-eating lions of Tsavo, 1898 (scary) | GI0hpQGu9K0 | private on YouTube, waiting for OK |
 
 ## Ideas (check every fact first; drop any that don't hold up)
 - The London Beer Flood, 1814
